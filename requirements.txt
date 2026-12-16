@@ -1,0 +1,7 @@
+# Core runtime (already installed on Python 3.12)
+pillow>=10.0.0
+aiohttp>=3.9.0
+blake3>=1.0.0
+
+# Optional: only needed when enabling Cloudflare R2 upload (STORAGE_MODE=r2)
+# boto3>=1.34.0

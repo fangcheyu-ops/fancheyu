@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>管理后台 · {{SITE_TITLE}}</title>
+  <link rel="stylesheet" href="/vendor/maplibre-gl.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=20261210b" />
+  <link rel="stylesheet" href="/css/gallery.css?v=20261213d" />
+  <link rel="stylesheet" href="/css/admin.css?v=20261213h" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span>{{SITE_TITLE}}</span>
+      <span class="brand-sub">手机上传工作台</span>
+    </a>
+
+    <nav class="view-tabs" id="admin-tabs" style="display:none;">
+      <button class="view-tab active" data-tab="albums">相册上传</button>
+      <button class="view-tab" data-tab="gps">GPS 补标 <span id="missing-gps-badge"></span></button>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/" class="admin-link">画廊</a>
+      <button class="admin-link" id="btn-logout" style="display:none;">退出</button>
+    </div>
+  </header>
+
+  <main class="admin-shell" id="admin-root"></main>
+  <div class="toast" id="toast"></div>
+
+  <script src="/vendor/maplibre-gl.js"></script>
+  <script type="module" src="/js/admin.js?v=20261213g"></script>
+</body>
+</html>

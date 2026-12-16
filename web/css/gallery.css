@@ -1,0 +1,2882 @@
+/* Lightweight top scroll fade veil (zero heavy full-width backdrop-filter stall) */
+.scroll-edge-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  z-index: 45;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 16, 28, 0.68) 0%,
+    rgba(10, 16, 28, 0.22) 52%,
+    transparent 100%
+  );
+}
+
+/* Arctic Sci-Fi HUD Header Bar */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 clamp(18px, 3vw, 40px);
+  background: rgba(8, 15, 26, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(118, 232, 248, 0.14);
+}
+
+.brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 2px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #f2f9ff;
+}
+
+.brand-sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(186, 214, 236, 0.68);
+  letter-spacing: 0.08em;
+}
+
+.view-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.view-tab {
+  padding: 6px 17px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(212, 232, 248, 0.78);
+}
+
+.view-tab:hover {
+  color: #ffffff;
+}
+
+.view-tab.active {
+  background: linear-gradient(135deg, rgba(64, 206, 232, 0.44) 0%, rgba(36, 134, 168, 0.34) 100%);
+  color: #eefcff;
+  border: 1px solid rgba(124, 240, 255, 0.65);
+  box-shadow:
+    0 0 18px rgba(84, 224, 244, 0.28),
+    inset 0 1px 0.8px rgba(210, 250, 255, 0.65);
+}
+
+.header-actions {
+  display: inline-flex;
+  justify-self: end;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: #f4f7fb;
+}
+
+.admin-link {
+  font-size: 12px;
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+
+/* Main Container */
+.page-container {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 40px) 80px;
+}
+
+/* Arctic Sci-Fi HUD Timeline Section & Filter Bar */
+.timeline-hud-section {
+  position: relative;
+}
+
+.timeline-hud-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(118, 232, 248, 0.16);
+}
+
+.timeline-hud-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: rgba(164, 238, 252, 0.92);
+}
+
+.hud-mono-stats {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(164, 200, 226, 0.72);
+}
+
+.timeline-sub-hint {
+  font-size: 12px;
+  color: rgba(168, 206, 230, 0.62);
+  letter-spacing: 0.04em;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.filter-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.pill-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.pill {
+  padding: 6px 15px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: rgba(212, 232, 248, 0.8);
+  border: 1px solid transparent;
+}
+
+.pill:hover {
+  color: #ffffff;
+}
+
+.pill.active {
+  background: linear-gradient(135deg, rgba(64, 206, 232, 0.44) 0%, rgba(36, 134, 168, 0.34) 100%);
+  color: #eefcff;
+  font-weight: 500;
+  border-color: rgba(124, 240, 255, 0.65);
+  box-shadow:
+    0 0 16px rgba(84, 224, 244, 0.25),
+    inset 0 1px 0.8px rgba(210, 250, 255, 0.62);
+}
+
+.filter-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border-strong);
+}
+
+.gallery-stats {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Timeline Year Sections */
+.year-section {
+  margin-bottom: 56px;
+}
+
+.year-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 22px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.year-label {
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+}
+
+.year-count {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 44px 34px;
+}
+
+.album-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  perspective: 1200px;
+}
+
+.album-stage-3d {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.album-ambient-glow {
+  position: absolute;
+  inset: 14px 18px -8px;
+  border-radius: 34px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(36px) saturate(1.55);
+  opacity: 0.24;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="dark"] .album-ambient-glow {
+  opacity: 0.42;
+  filter: blur(42px) saturate(1.8);
+}
+
+.album-card:hover .album-ambient-glow {
+  opacity: 0.56;
+  transform: scale(1.04) translateY(4px);
+}
+
+.album-liquid-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  border-radius: 22px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  background: linear-gradient(
+    145deg,
+    rgba(130, 232, 250, 0.26) 0%,
+    rgba(14, 28, 46, 0.42) 48%,
+    rgba(110, 224, 248, 0.16) 100%
+  );
+  border: 1px solid rgba(118, 232, 248, 0.26);
+  box-shadow:
+    0 24px 52px -16px rgba(0, 0, 0, 0.64),
+    inset 0 1.2px 0.8px rgba(208, 248, 255, 0.68),
+    inset 0 -1.2px 1.6px rgba(94, 230, 242, 0.2);
+  transition: border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.album-card:hover .album-liquid-frame {
+  border-color: rgba(124, 240, 255, 0.62);
+  box-shadow:
+    0 28px 60px -14px rgba(0, 0, 0, 0.72),
+    0 0 28px rgba(84, 224, 244, 0.18),
+    inset 0 1.5px 1px rgba(224, 252, 255, 0.85);
+}
+
+/* Precision HUD Corner L-Brackets on Album Cards */
+.hud-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 4;
+  border-color: rgba(124, 240, 255, 0.42);
+  border-style: solid;
+  border-width: 0;
+  transition: border-color 0.24s ease, transform 0.24s ease;
+}
+
+.hud-corner.tl { top: -3px; left: -3px; border-top-width: 1.5px; border-left-width: 1.5px; border-top-left-radius: 6px; }
+.hud-corner.tr { top: -3px; right: -3px; border-top-width: 1.5px; border-right-width: 1.5px; border-top-right-radius: 6px; }
+.hud-corner.bl { bottom: -3px; left: -3px; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 6px; }
+.hud-corner.br { bottom: -3px; right: -3px; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 6px; }
+
+.album-card:hover .hud-corner {
+  border-color: rgba(138, 246, 255, 0.95);
+}
+
+.album-cover-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--bg-subtle);
+  background-size: cover;
+  background-position: center;
+  transform: translateZ(10px);
+}
+
+.album-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06) translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: opacity 0.45s ease;
+  will-change: transform;
+}
+
+.album-cover.loaded {
+  opacity: 1;
+}
+
+.album-apple-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      320px circle at var(--gx, 50%) var(--gy, 28%),
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.06) 34%,
+      transparent 64%
+    ),
+    linear-gradient(
+      var(--g-angle, 125deg),
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.04) 20%,
+      transparent 44%,
+      transparent 80%,
+      rgba(255, 255, 255, 0.12) 100%
+    );
+  mix-blend-mode: soft-light;
+}
+
+/* Cursor-sized crystal water droplet lens (~28px, zero offscreen backdrop blur stall) */
+.album-droplet-lens {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  pointer-events: none;
+  left: var(--lx, 50%);
+  top: var(--ly, 50%);
+  transform: translate(-50%, -50%) translateZ(26px) scale(0.75);
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.2) 36%,
+    rgba(255, 255, 255, 0.04) 68%,
+    rgba(255, 255, 255, 0.4) 100%
+  );
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.28),
+    inset 0 1.2px 1.8px rgba(255, 255, 255, 0.94),
+    inset 0 -1.5px 2.5px rgba(255, 255, 255, 0.3),
+    inset 1.2px 0 2px rgba(180, 228, 255, 0.45),
+    inset -1.2px 0 2px rgba(255, 218, 188, 0.38);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.album-card:hover .album-droplet-lens {
+  opacity: 1;
+  transform: translate(-50%, -50%) translateZ(26px) scale(1);
+}
+
+.album-top-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #e6fbff;
+  transform: translateZ(26px);
+  background: rgba(8, 18, 30, 0.68);
+  border: 1px solid rgba(118, 232, 248, 0.36);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.album-count-pill {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: rgba(235, 246, 255, 0.92);
+  transform: translateZ(26px);
+  background: rgba(8, 18, 30, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+}
+
+.album-hud-footer {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(16, 30, 48, 0.62) 0%, rgba(10, 20, 34, 0.72) 100%);
+  border: 1px solid rgba(118, 232, 248, 0.16);
+  transition: border-color 0.24s ease;
+}
+
+.album-card:hover .album-hud-footer {
+  border-color: rgba(124, 240, 255, 0.42);
+}
+
+.album-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 0;
+  padding: 0;
+}
+
+.album-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f0f9ff;
+}
+
+.album-gps-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(132, 234, 248, 0.78);
+  white-space: nowrap;
+}
+
+.album-sub {
+  margin-top: 6px;
+  padding: 0;
+  font-size: 12px;
+  color: rgba(196, 220, 238, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.album-sub-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.album-enter-cta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #67f0fa;
+  opacity: 0.75;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.album-card:hover .album-enter-cta {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+.dot-sep {
+  opacity: 0.45;
+}
+
+/* Album Detail View */
+.album-detail-header {
+  max-width: 760px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.album-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.back-btn,
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  transition: all 0.18s ease;
+}
+
+.back-btn:hover,
+.share-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.detail-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.detail-info {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.detail-desc {
+  margin: 14px auto 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  max-width: 560px;
+}
+
+/* Justified Photo Grid — Apple Style B Liquid Glass Tiles */
+.justified-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.justified-row {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.photo-tile {
+  position: relative;
+  flex-shrink: 0;
+  perspective: 1000px;
+  cursor: zoom-in;
+}
+
+.photo-tile-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  border-radius: 22px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.08) 48%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  box-shadow:
+    0 18px 38px -14px rgba(0, 0, 0, 0.52),
+    inset 0 1.2px 0.8px rgba(255, 255, 255, 0.8),
+    inset 0 -1.2px 1.5px rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="dark"] .photo-tile-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.08) 48%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  box-shadow:
+    0 20px 42px -14px rgba(0, 0, 0, 0.56),
+    inset 0 1.2px 0.8px rgba(255, 255, 255, 0.8),
+    inset 0 -1.2px 1.5px rgba(255, 255, 255, 0.2);
+}
+
+.photo-tile-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 17px;
+  background: var(--bg-subtle);
+  background-size: cover;
+  background-position: center;
+  transform: translateZ(8px);
+}
+
+.photo-tile-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.05) translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: opacity 0.4s ease;
+  will-change: transform;
+}
+
+.photo-tile-inner img.loaded {
+  opacity: 1;
+}
+
+.photo-tile:hover .album-droplet-lens {
+  opacity: 1;
+  transform: translate(-50%, -50%) translateZ(26px) scale(1);
+}
+
+/* Fullscreen Interactive Footprint Map */
+.map-view-shell {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - var(--header-h));
+  overflow: hidden;
+}
+
+#footprint-map {
+  width: 100%;
+  height: 100%;
+}
+
+.map-overlay-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-overlay-top .pill {
+  border: none;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.map-legend {
+  position: absolute;
+  bottom: 22px;
+  left: 16px;
+  z-index: 10;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Slide-over Apple Liquid Glass Photo Drawer */
+.map-drawer {
+  position: fixed;
+  top: calc(var(--header-h) + 16px);
+  right: 16px;
+  bottom: 16px;
+  width: min(390px, calc(100vw - 32px));
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(16, 24, 38, 0.74) 45%,
+    rgba(12, 18, 30, 0.82) 100%
+  );
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 26px;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.56),
+    inset 0 1.2px 0.8px rgba(255, 255, 255, 0.45);
+  transform: translateX(calc(100% + 36px));
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.map-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.drawer-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  gap: 10px;
+  align-content: start;
+}
+
+.drawer-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  background-size: cover;
+  cursor: zoom-in;
+}
+
+.drawer-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.drawer-thumb:hover img {
+  transform: scale(1.04);
+}
+
+.drawer-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.drawer-album-link {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  font-size: 12px;
+  transition: all 0.18s ease;
+}
+
+.drawer-album-link:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Apple Style B Liquid Glass Lightbox with Shrunk Blurred Prev/Next Side Previews */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: rgba(8, 12, 20, 0.9);
+  color: var(--lightbox-text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  overflow: hidden;
+}
+
+.lightbox.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-ambient {
+  position: absolute;
+  inset: -6%;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(32px) saturate(1.7) brightness(0.5);
+  opacity: 0.65;
+  pointer-events: none;
+  transition: background-image 0.4s ease;
+}
+
+.lightbox-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.4vw, 40px);
+  padding: 52px clamp(14px, 3vw, 56px) 78px;
+  perspective: 1400px;
+  user-select: none;
+}
+
+/* Center Apple Style B Liquid Glass Frame — rich optical crystal bezel */
+.lb-hero-wrap {
+  position: relative;
+  z-index: 4;
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: min(56vw, 980px);
+  max-height: calc(100vh - 148px);
+  perspective: 1200px;
+}
+
+.lb-hero-glass {
+  position: relative;
+  padding: 12px;
+  border-radius: 32px;
+  transform-style: preserve-3d;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(
+    142deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.12) 44%,
+    rgba(190, 230, 255, 0.14) 68%,
+    rgba(255, 232, 212, 0.28) 100%
+  );
+  backdrop-filter: blur(32px) saturate(220%) brightness(1.06);
+  -webkit-backdrop-filter: blur(32px) saturate(220%) brightness(1.06);
+  box-shadow:
+    0 36px 90px -14px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.28),
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.96),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.3),
+    inset 2.5px 0 6px rgba(175, 226, 255, 0.38),
+    inset -2.5px 0 6px rgba(255, 218, 188, 0.32);
+}
+
+.lb-hero-inner {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  background: rgba(10, 14, 24, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.lightbox-img {
+  display: block;
+  max-width: min(54vw, 940px);
+  max-height: calc(100vh - 178px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: opacity 0.25s ease;
+}
+
+.lb-hero-inner:hover .lb-droplet-lens {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Shrunk Liquid-Blurred Prev / Next Side Preview Cards — always visible on desktop & split panes */
+.lb-side-preview {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 clamp(92px, 16vw, 245px);
+  padding: 0;
+  opacity: 0.82;
+  transition: opacity 0.3s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lb-side-prev {
+  transform: scale(0.9) rotateY(16deg);
+}
+
+.lb-side-next {
+  transform: scale(0.9) rotateY(-16deg);
+}
+
+.lb-side-prev:hover {
+  opacity: 1;
+  transform: scale(0.96) rotateY(8deg) translateX(6px);
+}
+
+.lb-side-next:hover {
+  opacity: 1;
+  transform: scale(0.96) rotateY(-8deg) translateX(-6px);
+}
+
+.lb-side-glass {
+  padding: 8px;
+  border-radius: 24px;
+  background: linear-gradient(
+    142deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.1) 48%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  backdrop-filter: blur(26px) saturate(210%);
+  -webkit-backdrop-filter: blur(26px) saturate(210%);
+  box-shadow:
+    0 24px 56px -12px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.86),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.24),
+    inset 2px 0 5px rgba(175, 226, 255, 0.3),
+    inset -2px 0 5px rgba(255, 218, 188, 0.26);
+}
+
+.lb-side-inner {
+  position: relative;
+  border-radius: 17px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: rgba(12, 18, 30, 0.45);
+}
+
+.lb-side-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(2.2px) brightness(0.88) saturate(1.14);
+  transform: scale(1.06);
+  transition: filter 0.32s ease, transform 0.32s ease;
+}
+
+.lb-side-preview:hover .lb-side-inner img {
+  filter: blur(0.5px) brightness(1.02) saturate(1.16);
+  transform: scale(1.02);
+}
+
+.lb-side-frost {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.04) 48%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  pointer-events: none;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: absolute;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: #f4f8ff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0.6px rgba(255, 255, 255, 0.72);
+  opacity: 0.78;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.lightbox-close {
+  top: 18px;
+  right: 22px;
+}
+
+.lightbox-prev {
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.lightbox-next {
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-next:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+/* iOS 26 GlassEffectContainer Morphing Bottom Action Dock */
+.lightbox-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 0 14px;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.lb-dock-container {
+  pointer-events: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lightbox-bar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.lightbox-caption {
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.lb-dock-sep {
+  opacity: 0.35;
+}
+
+.lb-dock-count {
+  font-size: 12px;
+  opacity: 0.82;
+}
+
+.lb-dock-toggle {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.lb-dock-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: scale(0.76) translateX(-16px);
+  transform-origin: left center;
+  pointer-events: none;
+  transition:
+    max-width 0.42s cubic-bezier(0.34, 1.35, 0.64, 1),
+    opacity 0.26s ease,
+    transform 0.42s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.lb-dock-container.dock-open .lb-dock-actions {
+  max-width: 260px;
+  opacity: 1;
+  transform: scale(1) translateX(0);
+  pointer-events: auto;
+  overflow: visible;
+}
+
+.lb-dock-btn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.lightbox.zen-mode .lightbox-bar,
+.lightbox.zen-mode .lightbox-close,
+.lightbox.zen-mode .lightbox-nav,
+.lightbox.zen-mode .lb-side-preview {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .lb-side-preview {
+    display: none !important;
+  }
+  .lb-hero-wrap {
+    max-width: 94vw;
+  }
+  .lightbox-img {
+    max-width: 88vw;
+  }
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 200;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* =========================================================
+   PhotoGlobe Starry Alpine Sci-Fi HUD Hero + 360° Orbital Compass 3D Earth
+   ========================================================= */
+.hero-cover {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  margin-top: calc(var(--header-h) * -1);
+  padding-top: var(--header-h);
+  overflow: hidden;
+  color: #eef7ff;
+  display: flex;
+  align-items: center;
+  background-color: #09111c;
+  background-image: url("/assets/hero-alpine-night-v2.webp");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* Soft dark cinematic alpine readability veil */
+.hero-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(6, 13, 24, 0.72) 0%, rgba(8, 16, 28, 0.36) 46%, rgba(8, 16, 28, 0.16) 78%, rgba(8, 16, 28, 0.28) 100%),
+    linear-gradient(180deg, rgba(6, 12, 22, 0.45) 0%, transparent 25%, transparent 72%, #09111c 100%);
+}
+
+/* Faint precision HUD blueprint coordinate grid over the hero */
+.hero-hud-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(116, 232, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(116, 232, 248, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.hero-sunset-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100px;
+  z-index: 3;
+  background: linear-gradient(180deg, transparent 0%, #09111c 100%);
+  pointer-events: none;
+}
+
+.hud-online-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #9bf5ff;
+  background: rgba(34, 148, 174, 0.28);
+  border: 1px solid rgba(118, 236, 250, 0.48);
+  box-shadow: 0 0 12px rgba(84, 224, 244, 0.25);
+}
+
+.hero-coord-code {
+  margin: -10px 0 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(168, 214, 236, 0.72);
+}
+
+.hero-headline-arctic {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-headline-arctic .hero-headline-en,
+.hero-headline-arctic .hero-headline-cn {
+  display: block;
+  margin: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #d8f2fc 65%, #a8d9ec 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
+}
+
+.hero-headline-arctic .hero-headline-en {
+  font-size: clamp(44px, 5.4vw, 72px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.08;
+}
+
+.hero-headline-arctic .hero-headline-cn {
+  font-size: clamp(38px, 4.6vw, 62px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+}
+
+/* Signature Sci-Fi Double-Bordered Cyan Liquid Glass Button */
+.hero-hud-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 30px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #eefcff;
+  background: linear-gradient(135deg, rgba(46, 174, 198, 0.34) 0%, rgba(18, 66, 92, 0.42) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(118, 236, 250, 0.72);
+  box-shadow:
+    0 0 0 4px rgba(84, 224, 244, 0.1),
+    0 12px 30px rgba(0, 0, 0, 0.42),
+    0 0 22px rgba(84, 224, 244, 0.24),
+    inset 0 1px 0.8px rgba(210, 250, 255, 0.72);
+}
+
+.hero-hud-cta:hover {
+  border-color: #9bf6ff;
+  box-shadow:
+    0 0 0 5px rgba(84, 224, 244, 0.16),
+    0 16px 36px rgba(0, 0, 0, 0.5),
+    0 0 32px rgba(84, 224, 244, 0.42),
+    inset 0 1.2px 1px rgba(235, 253, 255, 0.9);
+}
+
+.hero-sys-status {
+  margin-top: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(154, 208, 232, 0.6);
+}
+
+/* Right side: 360° Precision Orbital Compass HUD wrapping Live 3D Satellite Earth */
+.hero-orb-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.hero-orb-stage {
+  position: relative;
+  width: min(510px, 88vw, 68vh);
+  height: min(510px, 88vw, 68vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbital-compass-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(94, 230, 242, 0.26));
+}
+
+.hero-orb-halo {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 46% 42%,
+    rgba(94, 230, 242, 0.24) 0%,
+    rgba(56, 168, 220, 0.12) 52%,
+    transparent 78%
+  );
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* WebGL-safe circular viewport inside the compass ring */
+.hero-orb-earth-viewport {
+  position: relative;
+  z-index: 2;
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(circle at 42% 38%, rgba(16, 42, 78, 0.65) 0%, rgba(6, 14, 28, 0.45) 75%, transparent 100%);
+  box-shadow: 0 24px 64px -10px rgba(0, 0, 0, 0.62);
+}
+
+.hero-orb-map-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Luminous cyan-crystal liquid glass rim hugging the Earth inside the compass */
+.hero-orb-crystal-ring {
+  position: absolute;
+  inset: 14%;
+  z-index: 5;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1.5px solid rgba(146, 240, 255, 0.56);
+  background:
+    radial-gradient(
+      circle at 30% 24%,
+      rgba(220, 250, 255, 0.2) 0%,
+      rgba(130, 232, 250, 0.05) 18%,
+      transparent 44%
+    );
+  box-shadow:
+    0 0 24px rgba(94, 230, 242, 0.26),
+    inset 0 2px 6px rgba(210, 250, 255, 0.52),
+    inset 0 -4px 14px rgba(6, 18, 36, 0.48);
+}
+
+.hero-orb-bottom-pill {
+  margin-top: 12px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 14px 7px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: rgba(232, 246, 255, 0.92);
+}
+
+.hero-orb-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 4px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(118, 232, 248, 0.26);
+}
+
+.hero-orb-ctrl-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+  color: #eefcff;
+  background: rgba(94, 230, 242, 0.14);
+  border: 1px solid rgba(118, 232, 248, 0.34);
+  transition: background 0.18s ease;
+}
+
+.hero-orb-ctrl-btn:hover {
+  background: rgba(94, 230, 242, 0.32);
+}
+
+.hero-reset-globe {
+  margin-left: 2px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: #eefcff;
+  background: rgba(94, 230, 242, 0.14);
+  border: 1px solid rgba(118, 232, 248, 0.34);
+  transition: background 0.18s ease;
+}
+
+.hero-reset-globe:hover {
+  background: rgba(94, 230, 242, 0.32);
+}
+
+.hero-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  z-index: 3;
+  background: linear-gradient(180deg, transparent 0%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 56px) clamp(24px, 4.5vw, 64px) 68px;
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.18fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.hero-editorial {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 440px;
+  justify-content: center;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(224, 232, 242, 0.78);
+  margin-bottom: 18px;
+}
+
+.hero-sparkle {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 12px 3px rgba(220, 236, 255, 0.85);
+}
+
+.hero-headline {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.hero-quote {
+  margin: 22px 0 0;
+  font-size: clamp(16px, 1.55vw, 20px);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  color: rgba(248, 251, 255, 0.94);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.hero-tagline {
+  margin: 12px 0 0;
+  font-size: clamp(14px, 1.25vw, 16px);
+  line-height: 1.6;
+  color: rgba(226, 234, 245, 0.78);
+  letter-spacing: 0.06em;
+}
+
+.hero-tagline-en {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: rgba(214, 224, 238, 0.68);
+  letter-spacing: 0.02em;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.hero-liquid-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 30px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.hero-ghost-link {
+  font-size: 14px;
+  color: rgba(226, 234, 245, 0.72);
+  letter-spacing: 0.04em;
+  padding: 6px 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-ghost-link:hover {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.hero-copyright {
+  margin-top: 56px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(212, 222, 236, 0.52);
+}
+
+/* Right side: Camera Viewfinder Framing + Live 3D WebGL Earth */
+.hero-earth-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 68vh, 640px);
+  cursor: grab;
+  overflow: hidden;
+}
+
+.hero-earth-stage.earth-hovered {
+  cursor: pointer;
+}
+
+.hero-earth-stage.dragging {
+  cursor: grabbing;
+}
+
+.hero-earth-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.viewfinder-overlay {
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.viewfinder-overlay svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hero-droplet-lens {
+  z-index: 5;
+}
+
+.hero-earth-stage:hover .hero-droplet-lens {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.hero-earth-stage.dragging .hero-droplet-lens {
+  opacity: 0;
+}
+
+.hero-earth-entry-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(246, 250, 255, 0.92);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.1) 52%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  backdrop-filter: blur(22px) saturate(200%);
+  -webkit-backdrop-filter: blur(22px) saturate(200%);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.82),
+    inset 0 -1px 0.8px rgba(255, 255, 255, 0.22);
+  white-space: nowrap;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+}
+
+.hero-earth-entry-pill:hover,
+.hero-earth-stage.earth-hovered .hero-earth-entry-pill {
+  transform: translateX(-50%) translateY(-2px) scale(1.04);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.44),
+    0 0 22px rgba(200, 232, 255, 0.28),
+    inset 0 1.2px 1px rgba(255, 255, 255, 0.95);
+}
+
+.hero-entry-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 10px 2px rgba(190, 232, 255, 0.9);
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    padding-top: 32px;
+  }
+  .hero-editorial {
+    min-height: auto;
+  }
+  .hero-copyright {
+    margin-top: 28px;
+  }
+  .hero-earth-stage {
+    height: 390px;
+  }
+}
+
+/* =========================================================
+   3D Footprint Globe & Liquid Glass Photo Pins
+   ========================================================= */
+.map-view-shell {
+  background: radial-gradient(circle at 50% 45%, #0d1628 0%, #050810 75%);
+}
+
+[data-theme="light"] .map-view-shell.basemap-minimal {
+  background: radial-gradient(circle at 50% 45%, #eef2f7 0%, #dfe6ef 75%);
+}
+
+.map-overlay-right {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(12, 16, 26, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-overlay-right .pill {
+  border: none;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: rgba(235, 242, 252, 0.78);
+}
+
+.map-overlay-right .pill:hover {
+  color: #ffffff;
+}
+
+.map-overlay-right .pill.active {
+  background: rgba(255, 255, 255, 0.92);
+  color: #090d16;
+}
+
+.globe-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(16, 24, 38, 0.78), rgba(10, 14, 24, 0.66));
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(165, 232, 255, 0.42);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(105, 215, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  color: #f4f7fc;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.globe-pin:hover {
+  transform: scale(1.08) translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.6),
+    0 0 28px rgba(125, 224, 255, 0.5);
+}
+
+.globe-pin-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+}
+
+.globe-pin-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.globe-pin-title {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.globe-pin-count {
+  font-size: 10px;
+  color: rgba(168, 226, 255, 0.92);
+}
+
+/* =========================================================
+   Immersive 3D Album Gallery Stage
+   ========================================================= */
+.album-3d-shell {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - var(--header-h));
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  touch-action: none;
+}
+
+.album-3d-viewport {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.album-3d-viewport.dragging {
+  cursor: grabbing;
+}
+
+.gallery-3d-scene {
+  width: 100%;
+  height: 100%;
+  perspective: 1450px;
+  perspective-origin: 50% 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-3d-stage {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-3d {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 5px;
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 48%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.48),
+    inset 0 1.2px 0.8px rgba(255, 255, 255, 0.84),
+    inset 0 -1.2px 1.5px rgba(255, 255, 255, 0.22);
+  cursor: zoom-in;
+  backface-visibility: visible;
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.65s ease,
+    height 0.65s ease,
+    box-shadow 0.25s ease;
+}
+
+[data-theme="dark"] .card-3d {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 48%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.52),
+    inset 0 1.2px 0.8px rgba(255, 255, 255, 0.82),
+    inset 0 -1.2px 1.5px rgba(255, 255, 255, 0.2);
+}
+
+.gallery-3d-stage.no-morph .card-3d {
+  transition: box-shadow 0.25s ease;
+}
+
+.card-3d-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+  background-size: cover;
+  background-position: center;
+}
+
+.card-3d-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-3d-inner img.loaded {
+  opacity: 1;
+}
+
+.card-3d:hover {
+  box-shadow:
+    0 26px 64px rgba(0, 0, 0, 0.44),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+}
+
+.card-3d:hover .card-3d-inner img.loaded {
+  transform: scale(1.045);
+}
+
+.card-3d:hover .album-droplet-lens {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Floating HUD overlays for 3D Album Stage */
+.album-3d-hud-top {
+  position: absolute;
+  top: 16px;
+  left: clamp(14px, 2.5vw, 32px);
+  right: clamp(14px, 2.5vw, 32px);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.album-3d-hud-top > * {
+  pointer-events: auto;
+}
+
+.hud-title-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 16px 6px 8px;
+  border-radius: 999px;
+}
+
+.hud-title-card .back-btn {
+  border: none;
+  padding: 4px 10px;
+  color: rgba(244, 248, 255, 0.9);
+}
+
+.hud-album-name {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.hud-album-meta {
+  font-size: 12px;
+  color: rgba(226, 236, 248, 0.7);
+}
+
+.hud-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mode-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.mode-btn {
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: rgba(236, 242, 252, 0.82);
+}
+
+.mode-btn:hover {
+  color: #ffffff;
+}
+
+.mode-btn.active {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(226, 240, 255, 0.82) 100%);
+  color: #0b111c;
+  font-weight: 500;
+  text-shadow: none;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0.8px rgba(255, 255, 255, 1);
+}
+
+.hud-share-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.album-3d-hud-bottom {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px 7px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.hud-reset-btn {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+/* Responsive hint text helpers (desktop shows full, mobile shows compact) */
+.hero-orb-hint-short,
+.hud-bottom-short {
+  display: none;
+}
+
+/* Disable cursor-only droplet lenses on pure touch screens */
+@media (hover: none) {
+  .album-droplet-lens,
+  .lb-droplet-lens,
+  .hero-droplet-lens {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   Mobile Portrait Adaptation (<= 768px) — Zero Desktop Impact
+   ========================================================= */
+@media (max-width: 768px) {
+  /* 1. Three-column centered compact Header with safe-area */
+  .site-header {
+    height: auto;
+    min-height: 52px;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 6px;
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 6px;
+  }
+
+  .brand {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .brand-sub,
+  .hud-album-meta {
+    display: none;
+  }
+
+  .view-tabs {
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .view-tab {
+    padding: 5px 10px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .admin-link {
+    font-size: 11px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  /* 2. Compact Single-Screen Centered Hero Cover ("上文下球 + 极致呼吸感") */
+  .hero-cover {
+    min-height: 100svh;
+    margin-top: calc(-52px - env(safe-area-inset-top, 0px));
+    padding-top: calc(52px + env(safe-area-inset-top, 0px));
+    align-items: stretch;
+    background-position: 52% 30%;
+  }
+
+  .hero-cover::before {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(6, 12, 22, 0.72) 0%,
+        rgba(7, 15, 27, 0.34) 28%,
+        rgba(7, 15, 27, 0.24) 64%,
+        rgba(9, 17, 28, 0.86) 90%,
+        #09111c 100%
+      );
+  }
+
+  .hero-sunset-bottom-fade {
+    height: 54px;
+  }
+
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: calc(100svh - 52px - env(safe-area-inset-top, 0px));
+    padding: 14px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+  }
+
+  /* Unwrap editorial container so title, quote, globe, CTA stack in exact mobile order */
+  .hero-editorial {
+    display: contents;
+  }
+
+  /* Hide auxiliary HUD decorations & secondary taglines on mobile for ultimate breathing room */
+  .hero-kicker,
+  .hero-coord-code,
+  .hero-tagline,
+  .hero-tagline-en,
+  .hero-sys-status {
+    display: none !important;
+  }
+
+  .hero-headline-arctic {
+    order: 1;
+    align-items: center;
+    text-align: center;
+    gap: 2px;
+    margin-top: 4px;
+  }
+
+  .hero-headline-arctic .hero-headline-en {
+    font-size: clamp(32px, 9.5vw, 44px);
+    letter-spacing: 0.09em;
+    line-height: 1.04;
+  }
+
+  .hero-headline-arctic .hero-headline-cn {
+    font-size: clamp(23px, 6.8vw, 32px);
+    letter-spacing: 0.14em;
+    line-height: 1.14;
+  }
+
+  .hero-quote {
+    order: 2;
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+    text-align: center;
+    max-width: 92%;
+    color: rgba(242, 249, 255, 0.92);
+  }
+
+  .hero-orb-column {
+    order: 3;
+    margin: auto 0;
+  }
+
+  /* Outer compass ~70vw -> inner 3D Earth fits cleanly with left/right scroll gutters */
+  .hero-orb-stage {
+    width: min(300px, 72vw, 39svh);
+    height: min(300px, 72vw, 39svh);
+  }
+
+  .hero-orb-bottom-pill {
+    margin-top: 8px;
+    padding: 5px 10px 5px 12px;
+    gap: 6px;
+    font-size: 11px;
+    flex-wrap: nowrap;
+  }
+
+  .hero-orb-hint-full {
+    display: none;
+  }
+
+  .hero-orb-hint-short {
+    display: inline;
+    white-space: nowrap;
+  }
+
+  .hero-orb-controls {
+    margin-left: 2px;
+    padding-left: 8px;
+    gap: 4px;
+  }
+
+  .hero-orb-ctrl-btn {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+
+  .hero-reset-globe {
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+
+  .hero-cta-row {
+    order: 4;
+    margin-top: 4px;
+    justify-content: center;
+  }
+
+  .hero-hud-cta {
+    padding: 10px 26px;
+    font-size: 13px;
+    border-radius: 12px;
+  }
+
+  /* 3. Sleek Mini 3D Earth Pins (compact thumb + short label, hide photo count) */
+  .globe-pin {
+    gap: 5px;
+    padding: 2px 8px 2px 2px;
+    border-color: rgba(165, 232, 255, 0.52);
+    box-shadow:
+      0 6px 16px rgba(0, 0, 0, 0.48),
+      0 0 12px rgba(105, 215, 255, 0.22);
+  }
+
+  .globe-pin-thumb {
+    width: 20px;
+    height: 20px;
+    border-width: 1px;
+  }
+
+  .globe-pin-title {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .globe-pin-count {
+    display: none;
+  }
+
+  /* 4. Timeline Section & Two-Column Compact Album Grid */
+  .page-container {
+    padding: 20px 12px calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .timeline-hud-header {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .timeline-hud-eyebrow {
+    font-size: 11px;
+  }
+
+  .gallery-stats {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .filter-bar {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .pill-group {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 16px;
+  }
+
+  .pill {
+    padding: 5px 11px;
+    font-size: 12px;
+  }
+
+  .timeline-sub-hint {
+    font-size: 11px;
+  }
+
+  .album-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .album-ambient-glow {
+    display: none;
+  }
+
+  .album-liquid-frame {
+    padding: 4px;
+    border-radius: 16px;
+  }
+
+  .hud-corner {
+    width: 10px;
+    height: 10px;
+  }
+
+  .album-cover-wrap {
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+  }
+
+  .album-top-pill {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    gap: 4px;
+  }
+
+  .album-count-pill {
+    padding: 2px 6px;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+
+  .album-hud-footer {
+    padding: 8px 6px 6px;
+    gap: 3px;
+  }
+
+  .album-title {
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .album-gps-code,
+  .album-enter-cta {
+    display: none;
+  }
+
+  .album-sub {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .album-sub-left {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .album-sub-left .dot-sep,
+  .album-sub-left .dot-sep + span {
+    display: none;
+  }
+
+  /* 5. Album Detail — Portrait 3D Gallery HUD & Compact Grid */
+  .album-3d-shell {
+    height: calc(100svh - 52px - env(safe-area-inset-top, 0px));
+  }
+
+  .gallery-3d-scene {
+    perspective: 1100px;
+  }
+
+  .card-3d {
+    padding: 4px;
+    border-radius: 14px;
+  }
+
+  .card-3d-inner {
+    border-radius: 10px;
+  }
+
+  .album-3d-hud-top {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 8px;
+  }
+
+  .album-3d-hud-top .hud-controls {
+    display: contents;
+  }
+
+  .hud-title-card {
+    order: 1;
+    padding: 4px 14px 4px 6px;
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .hud-title-card .back-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .hud-album-name {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hud-share-btn {
+    order: 2;
+    padding: 6px 12px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .album-3d-hud-top .mode-switcher {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .mode-btn {
+    flex: 1;
+    text-align: center;
+    padding: 5px 4px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .album-3d-hud-bottom {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 20px);
+    padding: 6px 10px 6px 12px;
+    gap: 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .hud-bottom-full {
+    display: none;
+  }
+
+  .hud-bottom-short {
+    display: inline;
+  }
+
+  .hud-reset-btn {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  /* Flat Justified Grid View on Mobile */
+  .album-top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .album-top-bar .hud-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .album-top-bar .mode-switcher {
+    flex: 1;
+  }
+
+  .album-detail-header {
+    margin-bottom: 16px;
+  }
+
+  .detail-title {
+    font-size: 24px;
+  }
+
+  .justified-row {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .photo-tile-glass {
+    padding: 3px;
+    border-radius: 12px;
+  }
+
+  .photo-tile-inner {
+    border-radius: 9px;
+  }
+
+  /* 6. Lightbox & Map Drawer Safe-Area Polish */
+  .lightbox-close {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightbox-stage {
+    padding: calc(58px + env(safe-area-inset-top, 0px)) 10px calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .lightbox-nav,
+  .lb-side-preview {
+    display: none !important;
+  }
+
+  .lb-hero-wrap {
+    max-width: 94vw;
+    max-height: calc(100svh - 148px);
+  }
+
+  .lb-hero-glass {
+    padding: 6px;
+    border-radius: 20px;
+  }
+
+  .lb-hero-inner {
+    border-radius: 15px;
+  }
+
+  .lightbox-img {
+    max-width: calc(94vw - 12px);
+    max-height: calc(100svh - 166px);
+  }
+
+  .lightbox-bar {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 20px);
+  }
+
+  .lb-dock-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .lightbox-bar-pill {
+    padding: 6px 12px;
+    font-size: 11px;
+    max-width: calc(100vw - 104px);
+  }
+
+  .lightbox-caption {
+    max-width: 42vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lb-dock-toggle,
+  .lb-dock-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .map-drawer {
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    height: 52svh;
+    transform: translateY(calc(100% + 28px));
+  }
+
+  .map-drawer.open {
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   Photo Anti-Save / Copyright Protection Layer
+   ========================================================= */
+.album-cover,
+.card-3d-inner img,
+.photo-tile-inner img,
+.drawer-thumb img,
+.lightbox-img,
+.lb-side-inner img,
+.globe-pin-thumb {
+  pointer-events: none !important;
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+.album-cover-wrap,
+.card-3d-inner,
+.photo-tile-inner,
+.drawer-thumb,
+.lb-hero-inner,
+.lb-side-inner,
+.lightbox-stage {
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Transparent shield overlay above rendered photos to block mobile long-press save menus */
+.lb-hero-inner::after,
+.album-cover-wrap::after,
+.card-3d-inner::after,
+.photo-tile-inner::after,
+.drawer-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* Block browser Print / Save-as-PDF of gallery photos */
+@media print {
+  body {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   2.5D Three-Layer Snow Mountain Hero & Parallax-in-Frame
+   ========================================================= */
+.hero-cover.p25d-hero {
+  background-image: none;
+  background-color: #070e18;
+  isolation: isolate;
+}
+
+.p25d-stage-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.p25d-layer {
+  position: absolute;
+  inset: -4% -4%;
+  background-size: cover;
+  background-position: center 48%;
+  background-repeat: no-repeat;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.p25d-layer-sky {
+  z-index: 0;
+  background-image: url("/assets/hero-layer-sky.webp");
+  transform: scale(1.07);
+}
+
+.p25d-layer-peaks {
+  z-index: 1;
+  background-image: url("/assets/hero-layer-peaks.webp");
+  transform: scale(1.05);
+}
+
+.hero-cover.p25d-hero::before {
+  z-index: 2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 16, 30, 0.74) 0%,
+      rgba(7, 22, 40, 0.48) 44%,
+      rgba(7, 20, 36, 0.14) 76%,
+      rgba(6, 18, 34, 0.28) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 16, 32, 0.36) 0%,
+      transparent 24%,
+      rgba(8, 18, 32, 0.22) 66%,
+      #09111c 100%
+    );
+}
+
+.hero-cover.p25d-hero .hero-tagline,
+.hero-cover.p25d-hero .hero-tagline-en {
+  color: rgba(238, 246, 255, 0.88);
+  text-shadow: 0 2px 12px rgba(4, 14, 28, 0.72);
+}
+
+.hero-cover.p25d-hero .hero-hud-grid {
+  z-index: 3;
+  will-change: transform;
+}
+
+#hero-stardust-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.p25d-hud-rulers {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.p25d-ruler-left,
+.p25d-ruler-right {
+  position: absolute;
+  top: 18%;
+  bottom: 18%;
+  width: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: rgba(134, 232, 248, 0.42);
+}
+
+.p25d-ruler-left {
+  left: 14px;
+  border-left: 1px solid rgba(118, 236, 250, 0.16);
+  padding-left: 7px;
+}
+
+.p25d-ruler-right {
+  right: 14px;
+  border-right: 1px solid rgba(118, 236, 250, 0.16);
+  padding-right: 7px;
+  text-align: right;
+}
+
+.hero-cover.p25d-hero .hero-grid {
+  z-index: auto;
+}
+
+.hero-cover.p25d-hero .hero-editorial {
+  position: relative;
+  z-index: 4;
+  padding-bottom: 68px;
+  will-change: transform, opacity;
+}
+
+.hero-cover.p25d-hero .hero-orb-column {
+  position: relative;
+  z-index: 6;
+  will-change: transform, opacity;
+}
+
+.hero-cover.p25d-hero .orbital-compass-svg {
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.p25d-layer-fg {
+  z-index: 5;
+  background-image: url("/assets/hero-layer-fg.webp");
+  transform: scale(1.06);
+  opacity: 0.92;
+  filter: brightness(0.74) contrast(1.05) drop-shadow(0 -12px 24px rgba(4, 10, 18, 0.36));
+}
+
+.hero-cover.p25d-hero .hero-sunset-bottom-fade {
+  z-index: 7;
+}
+
+.timeline-hud-section {
+  position: relative;
+  z-index: 8;
+  background: var(--bg);
+}
+
+.album-card {
+  will-change: transform;
+}
+
+.album-card.p25d-reveal {
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.album-card.p25d-reveal.p25d-visible {
+  opacity: 1;
+}
+
+.album-cover-wrap {
+  aspect-ratio: 4 / 3;
+}
+
+.album-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.16);
+  will-change: transform;
+}
+
+.album-card:hover .album-cover {
+  filter: brightness(1.06) contrast(1.03);
+}
+
+@media (max-width: 768px) {
+  .p25d-layer {
+    background-position: center 44%;
+  }
+  .p25d-hud-rulers {
+    display: none;
+  }
+  .hero-cover.p25d-hero .hero-editorial {
+    display: contents !important;
+    padding-bottom: 0;
+  }
+  .hero-cover.p25d-hero .hero-grid {
+    z-index: auto;
+  }
+  .hero-cover.p25d-hero .hero-headline-arctic,
+  .hero-cover.p25d-hero .hero-quote {
+    position: relative;
+    z-index: 6;
+  }
+  .hero-cover.p25d-hero .hero-cta-row {
+    position: relative;
+    z-index: 8;
+  }
+  .hero-cover.p25d-hero .hero-hud-cta {
+    background: linear-gradient(135deg, rgba(16, 62, 86, 0.84) 0%, rgba(8, 28, 46, 0.9) 100%);
+    border-color: rgba(126, 240, 255, 0.82);
+    box-shadow:
+      0 0 0 4px rgba(84, 224, 244, 0.14),
+      0 14px 32px rgba(0, 0, 0, 0.52),
+      0 0 22px rgba(84, 224, 244, 0.24),
+      inset 0 1px 0.8px rgba(210, 250, 255, 0.72);
+  }
+  .hero-cover.p25d-hero .hero-orb-bottom-pill {
+    background: rgba(8, 22, 38, 0.78);
+    border: 1px solid rgba(118, 232, 248, 0.34);
+  }
+  .hero-cover.p25d-hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 12, 22, 0.68) 0%,
+      rgba(7, 15, 27, 0.28) 28%,
+      rgba(7, 15, 27, 0.22) 60%,
+      rgba(8, 17, 29, 0.86) 86%,
+      #09111c 100%
+    );
+  }
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{{PAGE_TITLE}}</title>
+  <meta property="og:title" content="{{OG_TITLE}}" />
+  <meta property="og:description" content="{{OG_DESC}}" />
+  <meta property="og:image" content="{{OG_IMAGE}}" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/vendor/maplibre-gl.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=20261210b" />
+  <link rel="stylesheet" href="/css/gallery.css?v=20261213j" />
+</head>
+<body>
+  <!-- Global SVG liquid-fusion filter for GlassEffectContainer morphing -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute; pointer-events:none;">
+    <defs>
+      <filter id="liquid-goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- iOS 26 Scroll Edge Effect progressive blur veil at top -->
+  <div class="scroll-edge-top" aria-hidden="true"></div>
+
+  <!-- Arctic Sci-Fi HUD + Liquid Glass Header -->
+  <header class="site-header">
+    <a href="/" class="brand" id="brand-link">
+      <span class="hud-cyan-dot"></span>
+      <span id="site-title">PHOTOGLOBE</span>
+      <span class="brand-sub" id="site-subtitle">光影足迹</span>
+    </a>
+
+    <nav class="view-tabs lg-hud-track" aria-label="快捷导航">
+      <button class="view-tab lg-interactive active" id="nav-earth">3D 足迹地球</button>
+      <button class="view-tab lg-interactive" id="nav-timeline">作品时间轴</button>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/admin" class="admin-link lg-hud-pill lg-interactive">管理</a>
+    </div>
+  </header>
+
+  <main id="app-root"></main>
+
+  <!-- Global Apple Liquid Glass Slide-Over Photo Drawer -->
+  <aside class="map-drawer" id="global-map-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h3 class="drawer-title" id="drawer-title">拍摄足迹</h3>
+        <div class="drawer-sub" id="drawer-sub"></div>
+      </div>
+      <button class="icon-btn lg-regular lg-interactive" id="drawer-close" aria-label="关闭抽屉">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-footer" id="drawer-footer"></div>
+  </aside>
+
+  <!-- Apple Style B + iOS 26 Liquid Glass Lightbox with Morphing Dock -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-ambient" id="lb-ambient"></div>
+
+    <button class="lightbox-close lg-regular lg-interactive" id="lb-close" aria-label="关闭">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <button class="lightbox-nav lightbox-prev lg-regular lg-interactive" id="lb-prev" aria-label="上一张">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <button class="lightbox-nav lightbox-next lg-regular lg-interactive" id="lb-next" aria-label="下一张">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+
+    <div class="lightbox-stage" id="lb-stage">
+      <!-- Previous photo liquid-blurred shrunk preview -->
+      <button class="lb-side-preview lb-side-prev" id="lb-side-prev" type="button" aria-label="查看上一张">
+        <div class="lb-side-glass">
+          <div class="lb-side-inner">
+            <img id="lb-prev-img" draggable="false" alt="" />
+            <div class="lb-side-frost"></div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Center Apple Style B Liquid Glass Enlarged Frame -->
+      <div class="lb-hero-wrap" id="lb-hero-wrap">
+        <div class="lb-hero-glass" id="lb-hero-glass">
+          <div class="lb-hero-inner" id="lb-hero-inner">
+            <img class="lightbox-img" id="lb-img" draggable="false" alt="" />
+            <div class="album-apple-glare"></div>
+            <div class="album-droplet-lens lb-droplet-lens"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next photo liquid-blurred shrunk preview -->
+      <button class="lb-side-preview lb-side-next" id="lb-side-next" type="button" aria-label="查看下一张">
+        <div class="lb-side-glass">
+          <div class="lb-side-inner">
+            <img id="lb-next-img" draggable="false" alt="" />
+            <div class="lb-side-frost"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- iOS 26 GlassEffectContainer Morphing Bottom Action Dock -->
+    <div class="lightbox-bar">
+      <div class="lb-dock-container" id="lb-dock-container">
+        <div class="lightbox-bar-pill lg-regular">
+          <div class="lightbox-caption" id="lb-caption"></div>
+          <span class="lb-dock-sep">|</span>
+          <span class="lb-dock-count" id="lb-counter"></span>
+        </div>
+
+        <button class="lb-dock-toggle lg-prominent lg-interactive" id="lb-zen" type="button">
+          纯图模式
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast lg-prominent" id="toast"></div>
+
+  <script src="/vendor/maplibre-gl.js"></script>
+  <script type="module" src="/js/app.js?v=20261215a"></script>
+</body>
+</html>
