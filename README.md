@@ -1,5 +1,10 @@
 # PhotoGlobe — 3D 卫星地球与液态玻璃摄影作品集
 
+[![Release](https://img.shields.io/github/v/release/fangcheyu-ops/fancheyu?style=flat-square&color=38bdf8&label=Release)](https://github.com/fangcheyu-ops/fancheyu/releases)
+[![Downloads](https://img.shields.io/github/downloads/fangcheyu-ops/fancheyu/total?style=flat-square&color=22c55e&label=Downloads)](https://github.com/fangcheyu-ops/fancheyu/releases)
+[![Stars](https://img.shields.io/github/stars/fangcheyu-ops/fancheyu?style=flat-square&color=f59e0b)](https://github.com/fangcheyu-ops/fancheyu/stargazers)
+[![License](https://img.shields.io/github/license/fangcheyu-ops/fancheyu?style=flat-square&color=6366f1)](./LICENSE)
+
 一个面向摄影师的轻量级动态摄影作品集系统，支持**按拍摄时间与地点归档**、**2.5D 视差雪山封面**、**可旋转 3D 卫星足迹地球**、**3D 液态玻璃画廊与灯箱**、**手机端直接上传照片**，以及 **Cloudflare Pages + D1 + KV 零成本免费部署**。
 
 > 本开源仓库仅包含纯净程序代码与 AI 占位封面层，**不含任何个人摄影作品、数据库或密钥**。克隆后可使用内置脚本一键生成演示图片体验完整效果。
