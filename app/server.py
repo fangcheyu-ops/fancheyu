@@ -436,6 +436,20 @@ async def serve_preview_25d(request: web.Request) -> web.Response:
     return web.Response(text=content, content_type="text/html")
 
 
+async def serve_manifest(request: web.Request) -> web.Response:
+    content = (WEB_DIR / "manifest.webmanifest").read_text(encoding="utf-8")
+    return web.Response(text=content, content_type="application/manifest+json")
+
+
+async def serve_sw(request: web.Request) -> web.Response:
+    content = (WEB_DIR / "sw.js").read_text(encoding="utf-8")
+    return web.Response(
+        text=content,
+        content_type="application/javascript",
+        headers={"Cache-Control": "no-cache, no-store, must-revalidate"},
+    )
+
+
 def create_app() -> web.Application:
     db.init_db()
     app = web.Application(client_max_size=1024 * 1024 * 120)  # 120MB batch upload limit
@@ -475,6 +489,8 @@ def create_app() -> web.Application:
     app.router.add_get("/albums/{slug}", serve_album_page)
     app.router.add_get("/admin", serve_admin_page)
     app.router.add_get("/preview-25d", serve_preview_25d)
+    app.router.add_get("/manifest.webmanifest", serve_manifest)
+    app.router.add_get("/sw.js", serve_sw)
 
     return app
 

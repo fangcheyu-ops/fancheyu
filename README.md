@@ -20,6 +20,7 @@
 - **本地批量导入 & 手机端直传**：
   - 本地命令行 `photo_sync.py` 批量读取文件夹、自动提取 EXIF 时间与 GPS、同文件夹共享 GPS 并生成 WebP 多尺寸缩略图。
   - 云端支持访问隐藏后台 `/admin`，直接在手机浏览器内本地压缩、解析 EXIF 并上传至 Cloudflare D1 + KV。
+- **PWA 手机类 App 体验**：内置 Web App Manifest、桌面图标与 Service Worker 智能缓存，支持 iOS/Android 一键添加到主屏幕全屏运行。
 - **零成本云端托管**：提供一键导出与增量上传脚本，免费托管到 Cloudflare Pages（自带全球 CDN 与 HTTPS）。
 
 ---

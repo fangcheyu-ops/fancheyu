@@ -150,11 +150,16 @@ def export_bundle(include_large: bool = False) -> None:
             encoding="utf-8",
         )
 
-    # 3. Export hidden admin.html + Cloudflare Pages Worker (_worker.js & _routes.json) & caching (_headers)
+    # 3. Export hidden admin.html + PWA files (manifest.webmanifest, sw.js) + Cloudflare Pages Worker (_worker.js & _routes.json) & caching (_headers)
     admin_src = WEB_DIR / "admin.html"
     if admin_src.is_file():
         admin_html = admin_src.read_text(encoding="utf-8").replace("{{SITE_TITLE}}", html.escape(SITE_TITLE))
         (DIST_DIR / "admin.html").write_text(admin_html, encoding="utf-8")
+
+    for pwa_file in ("manifest.webmanifest", "sw.js"):
+        pwa_src = WEB_DIR / pwa_file
+        if pwa_src.is_file():
+            shutil.copy2(pwa_src, DIST_DIR / pwa_file)
 
     cf_dir = ROOT_DIR / "cloudflare"
     has_worker = (cf_dir / "_worker.js").is_file()
@@ -188,6 +193,11 @@ def export_bundle(include_large: bool = False) -> None:
                 "  Cache-Control: public, max-age=31536000, immutable",
                 "/vendor/*",
                 "  Cache-Control: public, max-age=31536000, immutable",
+                "/sw.js",
+                "  Cache-Control: no-cache, no-store, must-revalidate",
+                "/manifest.webmanifest",
+                "  Content-Type: application/manifest+json; charset=utf-8",
+                "  Cache-Control: public, max-age=3600",
             ]
         )
         + "\n",

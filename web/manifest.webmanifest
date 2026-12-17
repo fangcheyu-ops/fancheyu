@@ -1,0 +1,46 @@
+{
+  "id": "/",
+  "name": "PHOTOGLOBE · 旅行记录",
+  "short_name": "PHOTOGLOBE",
+  "description": "无法预知某个瞬间的价值 直到ta成为回忆⋯",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#070d18",
+  "theme_color": "#070d18",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "3D 足迹地球",
+      "short_name": "足迹地球",
+      "url": "/"
+    },
+    {
+      "name": "作品时间轴",
+      "short_name": "时间轴",
+      "url": "/#timeline-anchor"
+    }
+  ]
+}
