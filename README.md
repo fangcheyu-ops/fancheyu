@@ -5,7 +5,7 @@
 [![Stars](https://img.shields.io/github/stars/fangcheyu-ops/fancheyu?style=flat-square&color=f59e0b)](https://github.com/fangcheyu-ops/fancheyu/stargazers)
 [![License](https://img.shields.io/github/license/fangcheyu-ops/fancheyu?style=flat-square&color=6366f1)](./LICENSE)
 
-一个面向摄影师的轻量级动态摄影作品集系统，支持**按拍摄时间与地点归档**、**2.5D 视差雪山封面**、**可旋转 3D 卫星足迹地球**、**3D 液态玻璃画廊与灯箱**、**手机端直接上传照片**，以及 **Cloudflare Pages + D1 + KV 零成本免费部署**。
+一个面向摄影师的轻量级动态摄影作品集系统，支持**按拍摄时间与地点归档**、**2.5D 视差雪山封面**、**可旋转 3D 卫星足迹地球**、**3D 液态玻璃画廊与灯箱**、**内置「旅行工坊」地图海报/小票/拼贴/真实 3D 立体浮岛创作台**、**手机端直接上传照片**，以及 **Cloudflare Pages + D1 + KV 零成本免费部署**。
 
 > 本开源仓库仅包含纯净程序代码与 AI 占位封面层，**不含任何个人摄影作品、数据库或密钥**。克隆后可使用内置脚本一键生成演示图片体验完整效果。
 
@@ -17,6 +17,10 @@
 - **3D 卫星足迹地球**：基于 MapLibre GL，自动按相册聚合 GPS 地标（每个相册一个聚合图钉），点击即可抽屉浏览并进入相册。
 - **3D 液态玻璃画廊**：进入相册支持螺旋（Helix）/ 球面（Sphere）/ 圆柱（Cylinder）3D 浏览与瀑布流网格切换。
 - **液态玻璃灯箱（Lightbox）**：居中高清大图 + 左右相邻照片液态模糊预览 + 纯图模式 + 防保存保护。
+- **旅行工坊（Photo Atlas Studio，`/atlas`）**：
+  - 自动读取站内所有已发布相册与坐标，智能生成**年度旅行足迹总览**、**连续多地环线**、**单相册画报**，并支持**自定义任意月份组合总结**（如勾选 `9月 + 10月` 一键合成阶段旅行总结）。
+  - 支持五大出片形态且**不设目的地数量上限**：**路线海报（POSTER）**、**热敏纸旅程小票（RECEIPT）**、**自适应杂志照片拼贴（COLLAGE）**、**真实 AWS Terrarium 高程 + 实景卫星 3D 立体浮岛（ISLAND）**、**动态路线回放（VIDEO）**。
+  - **移动端上下分屏实时预览**：手机端底部停靠式「相册站点 / 案例模板 / 风格排版」工作台，无遮罩不模糊，调参切模板上方画布即时生效；访客可全功能交互预览，登录 `/admin` 后解锁高清海报与视频导出。
 - **本地批量导入 & 手机端直传**：
   - 本地命令行 `photo_sync.py` 批量读取文件夹、自动提取 EXIF 时间与 GPS、同文件夹共享 GPS 并生成 WebP 多尺寸缩略图。
   - 云端支持访问隐藏后台 `/admin`，直接在手机浏览器内本地压缩、解析 EXIF 并上传至 Cloudflare D1 + KV。
@@ -89,6 +93,7 @@ python photo_sync.py ./my_photos
 ├── app/                     # 本地 FastAPI 后端、SQLite 与图像处理
 ├── cloudflare/              # Cloudflare Pages Worker (_worker.js & _routes.json)
 ├── web/                     # 原生前端（2.5D 视差、3D 地球、3D 画廊、灯箱、手机管理后台）
+│   └── atlas-app/           # 「旅行工坊」轻量级独立编译包（按需加载，不影响首页首屏速度）
 ├── run.py                   # 本地服务启动入口
 ├── photo_sync.py            # 本地批量扫描/压缩/导入 CLI
 ├── generate_demo_photos.py  # 演示照片生成脚本

@@ -8,6 +8,7 @@ import { Parallax25DEngine } from "./parallax-25d.js?v=20261213f";
 const root = document.getElementById("app-root");
 const navEarth = document.getElementById("nav-earth");
 const navTimeline = document.getElementById("nav-timeline");
+const navAtlas = document.getElementById("nav-atlas");
 const brandLink = document.getElementById("brand-link");
 const toastEl = document.getElementById("toast");
 
@@ -132,6 +133,7 @@ function buildOrbitalCompassSVG() {
 function setActiveNav(which) {
   navEarth?.classList.toggle("active", which === "earth");
   navTimeline?.classList.toggle("active", which === "timeline");
+  navAtlas?.classList.toggle("active", which === "atlas");
 }
 
 function cleanupViews() {
@@ -773,9 +775,29 @@ async function renderAlbumDetail(slug) {
   }
 }
 
+function renderAtlasStudio() {
+  cleanupViews();
+  setActiveNav("atlas");
+  window.scrollTo({ top: 0, behavior: "instant" });
+  root.style.transition = "none";
+  root.style.opacity = "1";
+  root.innerHTML = `
+    <section class="atlas-shell-wrap" aria-label="旅行工坊">
+      <iframe
+        class="atlas-shell-frame"
+        src="/atlas-app/index.html"
+        title="Photo Atlas 旅行工坊"
+        allow="fullscreen"
+      ></iframe>
+    </section>
+  `;
+}
+
 function route() {
   const path = window.location.pathname;
-  if (path.startsWith("/albums/")) {
+  if (path === "/atlas" || path.startsWith("/atlas/")) {
+    renderAtlasStudio();
+  } else if (path.startsWith("/albums/")) {
     const slug = decodeURIComponent(path.replace("/albums/", "").replace(/\/$/, ""));
     renderAlbumDetail(slug);
   } else {
@@ -868,6 +890,16 @@ async function bootstrap() {
     } else {
       setActiveNav("timeline");
       document.getElementById("timeline-anchor")?.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+
+  navAtlas?.addEventListener("click", () => {
+    state.returnScrollY = null;
+    state.returnToTimeline = false;
+    if (window.location.pathname !== "/atlas") {
+      navigate("/atlas");
+    } else {
+      setActiveNav("atlas");
     }
   });
 

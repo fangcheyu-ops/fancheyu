@@ -67,7 +67,7 @@ def export_bundle(include_large: bool = False) -> None:
     # 1. Copy only actively used static web assets
     skip_assets: set[str] = set()
     skip_vendor = {"three.module.min.js"}
-    for folder in ("css", "js", "assets", "vendor"):
+    for folder in ("css", "js", "assets", "vendor", "atlas-app"):
         src_dir = WEB_DIR / folder
         if not src_dir.exists():
             continue
@@ -119,6 +119,18 @@ def export_bundle(include_large: bool = False) -> None:
             template,
             title=f"{SITE_TITLE} · 旅行记录",
             desc="无法预知某个瞬间的价值 直到ta成为回忆⋯",
+            og_image="/assets/hero-alpine-night-v2.webp",
+        ),
+        encoding="utf-8",
+    )
+
+    atlas_page_dir = DIST_DIR / "atlas"
+    atlas_page_dir.mkdir(parents=True, exist_ok=True)
+    (atlas_page_dir / "index.html").write_text(
+        _render_static_html(
+            template,
+            title=f"旅行工坊 · {SITE_TITLE}",
+            desc="基于站内真实摄影相册生成路线海报、旅程小票、照片拼贴、3D 立体浮岛与动态回放",
             og_image="/assets/hero-alpine-night-v2.webp",
         ),
         encoding="utf-8",
@@ -177,6 +189,8 @@ def export_bundle(include_large: bool = False) -> None:
                     "/api/albums/:slug /api/albums/:slug.json 200",
                     "/api/map/points /api/map/points.json 200",
                     "/albums/* /index.html 200",
+                    "/atlas /index.html 200",
+                    "/atlas/* /index.html 200",
                     "/map /index.html 200",
                 ]
             )
@@ -192,6 +206,8 @@ def export_bundle(include_large: bool = False) -> None:
                 "/assets/*",
                 "  Cache-Control: public, max-age=31536000, immutable",
                 "/vendor/*",
+                "  Cache-Control: public, max-age=31536000, immutable",
+                "/atlas-app/assets/*",
                 "  Cache-Control: public, max-age=31536000, immutable",
                 "/sw.js",
                 "  Cache-Control: no-cache, no-store, must-revalidate",

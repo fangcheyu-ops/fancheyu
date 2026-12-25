@@ -482,10 +482,14 @@ def create_app() -> web.Application:
     app.router.add_static("/js", WEB_DIR / "js")
     app.router.add_static("/assets", WEB_DIR / "assets")
     app.router.add_static("/vendor", WEB_DIR / "vendor")
+    if (WEB_DIR / "atlas-app").is_dir():
+        app.router.add_static("/atlas-app", WEB_DIR / "atlas-app")
 
     # Pages
     app.router.add_get("/", serve_index)
     app.router.add_get("/map", serve_index)
+    app.router.add_get("/atlas", serve_index)
+    app.router.add_get("/atlas/", serve_index)
     app.router.add_get("/albums/{slug}", serve_album_page)
     app.router.add_get("/admin", serve_admin_page)
     app.router.add_get("/preview-25d", serve_preview_25d)

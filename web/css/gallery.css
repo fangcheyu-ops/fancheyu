@@ -59,11 +59,62 @@
 }
 
 .view-tab {
-  padding: 6px 17px;
+  padding: 6px 15px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 500;
+  white-space: nowrap;
   color: rgba(212, 232, 248, 0.78);
+}
+
+.atlas-shell-wrap {
+  width: 100%;
+  height: calc(100dvh - var(--header-h));
+  overflow: hidden;
+  background: #09111c;
+}
+
+.atlas-shell-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #09111c;
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 0 10px;
+    gap: 6px;
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .brand {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    gap: 5px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .view-tabs {
+    justify-self: center;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .view-tab {
+    padding: 5px 8.5px;
+    font-size: 11px;
+  }
+
+  .admin-link {
+    padding: 5px 10px !important;
+    font-size: 11px !important;
+    white-space: nowrap;
+  }
 }
 
 .view-tab:hover {
@@ -2072,19 +2123,19 @@
    Mobile Portrait Adaptation (<= 768px) — Zero Desktop Impact
    ========================================================= */
 @media (max-width: 768px) {
-  /* 1. Three-column centered compact Header with safe-area */
+  /* 1. Compact Header with safe-area — fits 360px/375px/390px phones with zero clipping */
   .site-header {
     height: auto;
     min-height: 52px;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 6px;
-    padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 6px;
+    grid-template-columns: auto 1fr auto;
+    gap: 4px;
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 8px 6px;
   }
 
   .brand {
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    gap: 4px;
     white-space: nowrap;
   }
 
@@ -2094,20 +2145,25 @@
   }
 
   .view-tabs {
-    padding: 3px;
-    gap: 2px;
+    justify-self: center;
+    padding: 2px;
+    gap: 1px;
   }
 
   .view-tab {
-    padding: 5px 10px;
-    font-size: 11px;
+    padding: 5px 7px;
+    font-size: 10.5px;
     white-space: nowrap;
   }
 
   .admin-link {
-    font-size: 11px;
-    padding: 4px 10px;
+    font-size: 10.5px;
+    padding: 4px 8px;
     white-space: nowrap;
+  }
+
+  .atlas-shell-wrap {
+    height: calc(100dvh - 52px - env(safe-area-inset-top, 0px));
   }
 
   /* 2. Compact Single-Screen Centered Hero Cover ("上文下球 + 极致呼吸感") */
